@@ -140,3 +140,16 @@ const PriorityQueue = require('internal/priority_queue');
   // 8 should swap places with 6 (down)
   assert.strictEqual(i8.position, 4);
 }
+
+{
+  // Invalid positions must not discard the last entry or change the size.
+  const queue = new PriorityQueue();
+  queue.removeAt(1);
+  queue.insert(2);
+  queue.insert(1);
+  for (const pos of [0, -1, 1.5, NaN, 3])
+    queue.removeAt(pos);
+  assert.strictEqual(queue.shift(), 1);
+  assert.strictEqual(queue.shift(), 2);
+  assert.strictEqual(queue.shift(), undefined);
+}
